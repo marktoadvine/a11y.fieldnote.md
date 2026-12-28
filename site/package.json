@@ -1,0 +1,17 @@
+{
+  "name": "accessibility-fieldnotes-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inclusive-sans": "^6.0.1",
+    "astro": "^7.5.3"
+  }
+}

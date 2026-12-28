@@ -1,0 +1,109 @@
+---
+import '@fontsource-variable/inclusive-sans';
+import { Code } from 'astro:components';
+import icon from '../assets/sticky_note_2.svg?url';
+import starter from '../../../examples/base/component.fieldnote.md?raw';
+import '../styles/fieldnotes.css';
+
+const repository = 'https://github.com/marktoadvine/a11y.fieldnote.md';
+const starterUrl = `${repository}/blob/main/examples/base/component.fieldnote.md`;
+const description = 'Markdown notes for accessibility decisions, open questions, and checks.';
+const codeTheme = {
+  name: 'fieldnotes',
+  type: 'light' as const,
+  colors: { 'editor.background': '#efefed', 'editor.foreground': '#282827' },
+  tokenColors: [
+    { scope: ['punctuation', 'comment'], settings: { foreground: '#5a5a58' } },
+    { scope: ['entity.name.tag.yaml', 'markup.heading.markdown'], settings: { fontStyle: 'bold' } },
+    { scope: ['string', 'markup.inline.raw'], settings: { foreground: '#454544' } },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#faf9f6" />
+    <link rel="icon" href={icon} type="image/svg+xml" />
+    <title>Accessibility Fieldnotes</title>
+  </head>
+  <body>
+    <div class="sheet">
+      <header class="masthead">
+        <h1 class="rise">
+          <img src={icon} width="20" height="20" alt="" />
+          Accessibility Fieldnotes
+        </h1>
+        <a class="action rise" href={repository} aria-label="GitHub documentation">
+          <span class="action-text">GitHub <span aria-hidden="true">↗</span></span>
+        </a>
+      </header>
+
+      <main class="columns">
+        <section class="column about" aria-labelledby="about-title">
+          <h2 class="column-heading rise" id="about-title">About</h2>
+          <p class="column-body rise">{description}</p>
+        </section>
+
+        <section class="column example" aria-labelledby="starter-title">
+          <div class="column-heading file-heading">
+            <h2 class="rise" id="starter-title"><a href={starterUrl}>component.fieldnote.md</a></h2>
+            <div class="copy-control rise">
+              <button class="action" id="copy-starter" type="button" aria-label="Copy starter Markdown" data-source={starter} hidden>
+                <span class="action-text">Copy</span>
+              </button>
+              <span class="copy-status" id="copy-status" role="status"></span>
+            </div>
+          </div>
+          <div class="column-body code-panel rise">
+            <Code code={starter} lang="markdown" theme={codeTheme} wrap />
+          </div>
+        </section>
+
+        <section class="column usage" aria-labelledby="usage-title">
+          <h2 class="column-heading rise" id="usage-title">Use it</h2>
+          <p class="column-body rise">Copy the starter beside your component. Ask people and agents to read it before changing the UI and refer to it when testing.</p>
+        </section>
+      </main>
+    </div>
+
+    <svg class="effect-definitions" aria-hidden="true" width="0" height="0">
+      <defs>
+        <filter id="ink-bend" x="-20%" y="-40%" width="140%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.018 0.043" numOctaves="1" seed="5" />
+          <feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <script>
+      const copyButton = document.querySelector<HTMLButtonElement>('#copy-starter');
+      const status = document.querySelector<HTMLElement>('#copy-status');
+
+      if (copyButton && status && navigator.clipboard?.writeText) {
+        copyButton.hidden = false;
+        let hideStatus: number | undefined;
+
+        copyButton.addEventListener('click', async () => {
+          const source = copyButton.dataset.source;
+          if (!source) return;
+
+          window.clearTimeout(hideStatus);
+          try {
+            await navigator.clipboard.writeText(source);
+            status.textContent = 'Copied';
+          } catch {
+            status.textContent = 'Select the code to copy it.';
+          }
+
+          hideStatus = window.setTimeout(() => {
+            status.textContent = '';
+          }, 3000);
+        });
+      }
+    </script>
+  </body>
+</html>
