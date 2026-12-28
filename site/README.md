@@ -7,7 +7,7 @@ npm ci
 npm run dev
 ```
 
-Open `/a11y.fieldnote.md/`. `npm run build` writes the static site to `dist/`. The example is read from the repository’s [starter file](../examples/base/component.fieldnote.md).
+Open `/a11y.fieldnote.md/`. `npm run build` writes the static site to `dist/`. The snippets come from the repository’s [button focus fieldnote](../examples/button-focus.fieldnote.md) and [starter file](../examples/base/component.fieldnote.md).
 
 To publish, set **Settings → Pages → Source** to **GitHub Actions** and run **Deploy fieldnotes to GitHub Pages** from the default branch.
 

@@ -1,0 +1,64 @@
+---
+import { Code } from 'astro:components';
+
+interface Props {
+  filename: string;
+  source: string;
+  url: string;
+}
+
+const { filename, source, url } = Astro.props;
+const codeTheme = {
+  name: 'fieldnotes',
+  type: 'light' as const,
+  colors: { 'editor.background': '#efefed', 'editor.foreground': '#282827' },
+  tokenColors: [
+    { scope: ['punctuation', 'comment'], settings: { foreground: '#5a5a58' } },
+    { scope: ['entity.name.tag.yaml', 'markup.heading.markdown'], settings: { fontStyle: 'bold' } },
+    { scope: ['string', 'markup.inline.raw'], settings: { foreground: '#454544' } },
+  ],
+};
+---
+
+<figure class="snippet rise">
+  <figcaption class="snippet-bar">
+    <a class="snippet-filename" href={url}>{filename}</a>
+    <div class="copy-control">
+      <button class="action snippet-copy" type="button" aria-label={`Copy ${filename}`} data-source={source} hidden>
+        <span class="action-text">Copy</span>
+      </button>
+      <span class="copy-status" role="status"></span>
+    </div>
+  </figcaption>
+  <Code code={source} lang="markdown" theme={codeTheme} wrap />
+</figure>
+
+<script>
+  if (navigator.clipboard?.writeText) {
+    for (const controls of document.querySelectorAll('.copy-control')) {
+      const button = controls.querySelector<HTMLButtonElement>('button');
+      const status = controls.querySelector<HTMLElement>('[role="status"]');
+      if (!button || !status) continue;
+
+      button.hidden = false;
+      let hideStatus: number | undefined;
+
+      button.addEventListener('click', async () => {
+        const source = button.dataset.source;
+        if (!source) return;
+
+        window.clearTimeout(hideStatus);
+        try {
+          await navigator.clipboard.writeText(source);
+          status.textContent = 'Copied';
+        } catch {
+          status.textContent = 'Select the code to copy it.';
+        }
+
+        hideStatus = window.setTimeout(() => {
+          status.textContent = '';
+        }, 3000);
+      });
+    }
+  }
+</script>
