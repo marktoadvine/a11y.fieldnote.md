@@ -163,6 +163,32 @@ p.column-body {
   pointer-events: none;
 }
 
+@media (width < 54rem) {
+  .sheet {
+    width: min(100% - clamp(3rem, 18vw, 4.5rem), 30rem);
+    margin-block: clamp(2.75rem, 12vw, 4rem) 4.5rem;
+  }
+
+  .masthead {
+    align-items: flex-start;
+    padding-block: 0 1.5rem;
+  }
+
+  .masthead h1 {
+    display: grid;
+    gap: 0.75rem;
+    font-size: 1.0625rem;
+  }
+
+  .masthead img { margin-block: 0.75rem; }
+
+  .column { padding-block: 1.75rem 2rem; }
+  .column-body { margin-block-start: 1rem; }
+  p.column-body { max-inline-size: 34ch; }
+  .code-panel { border-inline-start-width: 1px; }
+  .code-panel pre { padding: clamp(0.875rem, 4.5vw, 1.25rem); }
+}
+
 @media (min-width: 54rem) {
   .sheet { width: min(88%, 68rem); }
 
